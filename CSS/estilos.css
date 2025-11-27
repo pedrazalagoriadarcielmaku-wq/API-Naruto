@@ -1,0 +1,201 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(120deg, #0a0a0a, #121212);
+    color: white;
+}
+
+header {
+    text-align: center;
+    padding: 20px;
+    background: #ff9f43;
+    color: black;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.buscadores {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 20px;
+}
+
+.buscadores input,
+.buscadores select {
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    width: 200px;
+}
+
+.cards {
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+.card {
+    perspective: 1000px;
+    height: 330px;
+}
+
+.card-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.7s ease;
+}
+
+.card:hover .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    border-radius: 12px;
+    overflow: hidden;
+    background: white;
+    color: black;
+}
+
+.card-front img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.card-front h3 {
+    text-align: center;
+    padding: 10px;
+    font-size: 18px;
+}
+
+.card-back {
+    padding: 14px;
+    transform: rotateY(180deg);
+}
+
+.card-back p {
+    margin: 6px 0;
+}
+
+
+.cards.fade {
+    opacity: 0.4;
+    transform: scale(0.98);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.card {
+    position: relative;
+}
+
+.shuriken-container {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 40px;
+    height: 40px;
+}
+
+.shuriken {
+    width: 40px;
+    height: 40px;
+    fill: #e0e0e0;
+    filter: drop-shadow(0 0 5px rgba(255,255,255,0.6));
+    animation: spin 2s linear infinite;
+    transform-origin: center;
+    transition: transform 0.2s ease;
+}
+
+.shuriken:hover {
+    transform: scale(1.2);
+    filter: drop-shadow(0 0 10px rgba(255,255,255,1));
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.shuriken-container {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 38px;
+    height: 38px;
+    pointer-events: none;
+}
+
+.shuriken {
+    width: 100%;
+    height: 100%;
+    opacity: 0.85;
+    transform-origin: center;
+    filter: drop-shadow(0 0 4px #ffb347);
+    transition: 
+        transform 0.3s ease,
+        filter 0.3s ease,
+        opacity 0.3s ease;
+}
+
+
+.card:hover .shuriken {
+    animation: girar 0.9s linear infinite;
+    filter: drop-shadow(0 0 12px #ffa22b) drop-shadow(0 0 18px #ff7b00);
+    opacity: 1;
+}
+
+
+@keyframes girar {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+
+
+.card {
+    position: relative; 
+    background: #fff;
+    color: black;
+    width: 230px;
+    border-radius: 15px;
+    overflow: hidden;
+    text-align: center;
+    transform: scale(0.9);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1);
+    box-shadow: 0 0 20px #ff9f43;
+}
+.reset {
+    padding: 10px 20px;
+    border: none;
+    background: #e67e22;
+    color: black;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.reset:hover {
+    background: #ff9f43;
+    transform: scale(1.05);
+}
+
+
+
